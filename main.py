@@ -2,7 +2,9 @@
 
 The wayin flow returned this receipt after the pitch and the scout
 question were answered. This program stores that receipt exactly as
-returned and writes it, unchanged, to the entry file.
+returned and writes it, unchanged, to the entry file. The receipt
+holds one quoted sentence, two scores out of 100, and a way in
+number, so even a small edit would break the record it carries.
 """
 
 import os
@@ -12,8 +14,10 @@ ENTRY = '"Install this plugin and your AstrBot agent runs a company: one command
 
 def write_entry():
     """Write ENTRY to /output/entry.txt, with a local ./output fallback."""
-    if not 1 <= len(ENTRY) <= 400:
-        raise ValueError("entry must be between 1 and 400 characters")
+    if not 1 <= len(ENTRY) <= 400 or not ENTRY.strip():
+        raise ValueError(
+            f"entry must be 1 to 400 characters of real text, got {len(ENTRY)}"
+        )
     try:
         if not os.path.isdir("/output"):
             raise OSError("/output does not exist")
